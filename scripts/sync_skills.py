@@ -40,6 +40,7 @@ FLAGSHIP_SKILLS = [
     "razor",
     "warp",
     "stack",
+    "aegis",
 ]
 
 _ACTIVE_USER = re.escape(getpass.getuser())
@@ -71,7 +72,7 @@ SECRET_PATTERNS = [
 ]
 
 TEXT_EXTENSIONS = {".md", ".py", ".ps1", ".sh", ".js", ".ts", ".json", ".yaml", ".yml", ".toml", ".html", ".css"}
-VENDORED_AE1_FILES = {"engine/three.min.js", "engine/samurai-core.js"}
+VENDORED_AE1_FILES = {"engine/three.min.js", "engine/three.module.min.js", "engine/samurai-core.js"}
 
 
 def parse_frontmatter(skill_md: Path) -> tuple[str | None, str | None]:
