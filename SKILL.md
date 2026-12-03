@@ -1,6 +1,8 @@
 ---
-name: PILOT
-description: Enforces strict workspace directory cleanliness (isolating scratch scripts, installers, and temp files) and preserves project state, milestones, and handoff continuity across multi-session chats. Use on every project workspace to keep roots clean and resume work seamlessly.
+name: pilot
+description: Workspace Cleanliness, Cross-Session Continuity & Pre-Push Security Gate enforcing zero root clutter, state handoffs, and two-layer secret + SkillSpector audits before GitHub pushes. Use when organizing workspaces, resuming multi-session projects, or auditing skills before push. Do NOT use for token-diet response compression (use razor).
+license: MIT
+compatibility: Windows/Cross-platform, Python 3.10+, Git, gh CLI, SkillSpector
 ---
 
 # Workspace Autopilot
@@ -20,3 +22,11 @@ Combines **Workspace Cleanliness** (`references/cleanliness-rules.md`) with **Cr
 2. **Session Continuity**: On new chats in an active project, check existing handoff/state docs first; on major milestones, update project state cleanly so the next session resumes with zero lost context.
 3. **Skill Routing & Short Flagship Naming**: Merge domain knowledge into the matching 1-word UPPERCASE flagship skill (`references/`) when relevant; **create a new standalone 1-word ALL-CAPS flagship skill** whenever a learned domain is genuinely unrelated to all existing skills (never create long hyphenated standalone global skill folders).
 4. **Mandatory Post-Study Media & Clone Cleanup**: Immediately delete temporary downloaded study videos/audio (`.mp4`, `.wav`, raw frames, `.info.json`) and temporary `gh_push*` git clone directories after finishing skill absorption or push so disk stays clean.
+
+---
+
+## Mandatory Self-Audit Gate
+
+Before declaring any workspace cleanup, handoff, or skill push complete:
+1. Verify workspace root has zero stray temporary scripts/media/clones and `WORKSPACE_STATE.md` reflects actual verified milestones.
+2. Run `python -B scripts/sync_skills.py --skill <NAME> --skillspector` and confirm 0 secret/path hits and 0 CRITICAL/actionable HIGH findings.

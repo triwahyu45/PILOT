@@ -20,26 +20,26 @@ import sys
 from pathlib import Path
 
 FLAGSHIP_SKILLS = [
-    "DIRECTOR",
-    "SAMURAI",
-    "STUDIO",
-    "SONIC",
-    "ECHO",
-    "ATELIER",
-    "KURA",
-    "SCRIBE",
-    "SIGNAL",
-    "KITSUNE",
-    "PRISM",
-    "KAGAMI",
-    "FORGE",
-    "TITAN",
-    "XRAY",
-    "NOVA",
-    "PILOT",
-    "RAZOR",
-    "WARP",
-    "STACK",
+    "director",
+    "samurai",
+    "studio",
+    "sonic",
+    "echo",
+    "atelier",
+    "kura",
+    "scribe",
+    "signal",
+    "kitsune",
+    "prism",
+    "kagami",
+    "forge",
+    "titan",
+    "xray",
+    "nova",
+    "pilot",
+    "razor",
+    "warp",
+    "stack",
 ]
 
 _ACTIVE_USER = re.escape(getpass.getuser())
@@ -187,7 +187,7 @@ def main() -> int:
         return 1
 
     if args.skill:
-        chosen = [s.strip().upper() for s in args.skill.split(",") if s.strip()]
+        chosen = [s.strip().lower() for s in args.skill.split(",") if s.strip()]
     else:
         chosen = list(FLAGSHIP_SKILLS)
 
@@ -232,7 +232,7 @@ def main() -> int:
                     issues.append("SkillSpector: " + " | ".join(sp_block) if sp_block else sp_sum)
 
         if args.check_github:
-            ok, msg = check_github(args.owner, name)
+            ok, msg = check_github(args.owner, name.upper())
             if not ok:
                 issues.append(f"github check failed: {msg}")
             else:
