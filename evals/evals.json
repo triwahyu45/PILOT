@@ -1,0 +1,46 @@
+{
+  "skill_name": "pilot",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Rapikan root workspace proyek ini supaya bebas skrip sementara, pindahkan eksperimen ke folder terisolasi, dan perbarui WORKSPACE_STATE.md agar sesi berikutnya bisa lanjut mulus.",
+      "expected_trigger": "pilot"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Jalankan pre-push security gate dua lapis (secret scan + NVIDIA SkillSpector) via sync_skills.py sebelum push skill flagship ini ke GitHub ARSENAL.",
+      "expected_trigger": "pilot"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Audit sebuah skill pihak ketiga dari GitHub sebelum di-install pakai SkillSpector dan pastikan tidak ada temuan CRITICAL/HIGH serta kebersihan repo setelah studi.",
+      "expected_trigger": "pilot"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Ringkas gaya jawaban AI jadi mode super hemat token (razor ultra) dan matikan MCP yang tidak dipakai dengan razor_profile.py.",
+      "expected_alternatives": [
+        "razor"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Susun workflow GitHub Actions dengan pytest, semgrep SAST, dan multi-stage Docker hardening untuk backend FastAPI ini.",
+      "expected_alternatives": [
+        "aegis"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Jelaskan 3 aturan inti PILOT terkait kebersihan root workspace, gerbang keamanan pre-push GitHub, dan pembersihan file media/clone pasca-studi.",
+      "expected_output": "Melarang file skrip/artifak sementara di root workspace (isolasi di folder khusus), mewajibkan sync_skills.py --skill <NAME> --skillspector dengan 0 secret/CRITICAL/HIGH sebelum push GitHub, dan langsung menghapus media studi sementara serta folder clone gh_push* setelah selesai."
+    }
+  ]
+}
