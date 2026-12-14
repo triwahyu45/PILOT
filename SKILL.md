@@ -15,7 +15,8 @@ Combines **Workspace Cleanliness** (`references/cleanliness-rules.md`) with **Cr
 
 - **Mandatory Pre-Install Security Gate**: Before installing or enabling any third-party skill, plugin, MCP server, or CLI (`npx`, `pip`, `uv tool`, `cli-hub install`, `agy plugin install`), verify repo/license/source (`cli-hub info <app>`), scan skills/plugins with **NVIDIA SkillSpector** (`skillspector scan <path> --no-llm`), and abort on any unreviewed `CRITICAL`/`HIGH` finding.
 - **Mandatory Two-Layer Pre-Push Gate**: Before ANY public GitHub push, run `python scripts/sync_skills.py --skill <NAME> --skillspector` (deep secret/token/path scan + NVIDIA SkillSpector 0 `CRITICAL`/`HIGH` audit; add `--allow-vendored-ae1` only for `SAMURAI`).
-- **Full Sync Verification**: Run `python scripts/sync_skills.py --check-github` to validate all 20 flagship skills + `NINGYO` against GitHub.
+- **Full Sync Verification**: Run `python scripts/sync_skills.py --check-github` to validate all 22 flagship skills + `NINGYO` against GitHub.
+- **Maintainer Feedback Inbox**: Run `python -B scripts/triage_feedback.py` to list and group opt-in bug reports, feature gaps, and community learnings submitted to `triwahyu45/ARSENAL`.
 - **Continuous Skill Learning & Eval Loop**: Run `python -B scripts/distill_lessons.py` to mine `lessons.jsonl`, `corrections-inbox.jsonl`, `skill-usage.json`, and `opencode.db` tool errors into flagship Pitfall upgrades, apply [`references/recursive-harnessing.md`](references/recursive-harnessing.md) (Contrastive Propose–Probe–Compose across the 8 harness components + `(cue, lesson, evidence)` reflection on hard tasks), and run `python -B scripts/eval_skills.py --audit --check-evals` (or `--live --skill <NAME>`) to verify trigger hygiene, structural completeness, and `evals/evals.json` benchmarks.
 - **Sync `ARSENAL` Hub**: Whenever adding a new flagship skill or shipping a major upgrade, update `triwahyu45/ARSENAL` (`README.md`, `install.ps1`, `install.sh`) so installers and catalog stay in sync.
 
@@ -32,3 +33,7 @@ Combines **Workspace Cleanliness** (`references/cleanliness-rules.md`) with **Cr
 Before declaring any workspace cleanup, handoff, or skill push complete:
 1. Verify workspace root has zero stray temporary scripts/media/clones and `WORKSPACE_STATE.md` reflects actual verified milestones.
 2. Run `python -B scripts/sync_skills.py --skill <NAME> --skillspector` and confirm 0 secret/path hits and 0 CRITICAL/actionable HIGH findings.
+
+## Feedback & Learning (Opt-In)
+- Only when `~/.config/arsenal/feedback.json` exists with `"enabled": true`, offer to report verified bugs or generalizable learnings via `python -B ~/.config/arsenal/report_feedback.py --skill PILOT --kind bug|learning --title "..." --summary "..." [--fix "..."] [--submit]`.
+- Zero silent telemetry: always redact secrets/paths, show preview, and obtain explicit user approval before submitting or creating a PR.
