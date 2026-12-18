@@ -1,6 +1,6 @@
 # PILOT — Workspace Cleanliness & Cross-Session Continuity
 
-![PILOT Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_pilot.jpg)
+![PILOT preview](social-preview.jpg)
 
 AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Enforces strict scratch/temp file isolation so project roots stay clean, and preserves milestones, state schemas, and handoff continuity across chat sessions.
 
