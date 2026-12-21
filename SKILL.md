@@ -35,6 +35,8 @@ Before declaring any workspace cleanup, handoff, or skill push complete:
 1. Verify workspace root has zero stray temporary scripts/media/clones and `WORKSPACE_STATE.md` reflects actual verified milestones.
 2. Run `python -B scripts/sync_skills.py --skill <NAME> --skillspector` and confirm 0 secret/path hits and 0 CRITICAL/actionable HIGH findings.
 
+Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).
