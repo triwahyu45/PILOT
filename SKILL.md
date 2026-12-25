@@ -25,6 +25,7 @@ Combines **Workspace Cleanliness** (`references/cleanliness-rules.md`) with **Cr
 3. **Skill Routing & Short Flagship Naming**: Merge domain knowledge into the matching 1-word UPPERCASE flagship skill (`references/`) when relevant; **create a new standalone 1-word ALL-CAPS flagship skill** whenever a learned domain is genuinely unrelated to all existing skills (never create long hyphenated standalone global skill folders).
 4. **Mandatory Post-Study Media & Clone Cleanup**: Immediately delete temporary downloaded study videos/audio (`.mp4`, `.wav`, raw frames, `.info.json`) and temporary `gh_push*` git clone directories after finishing skill absorption or push so disk stays clean.
 5. **Surgical Minimal-Diff Discipline**: Prefer the smallest reversible change that fully solves the task with zero speculative abstractions or unrelated edits *(pairs with installed local `karpathy-guidelines` & `ponytail` kits)*.
+   - **Elephant–Goldfish Spec Review Loop**: For multi-file features or risky changes, follow [`references/elephant-goldfish-spec-review.md`](references/elephant-goldfish-spec-review.md) (*Elephant* drafts the spec without coding → fresh stateless *Goldfish* subagent reviews draft + live code cold → user approves before implementation).
 6. **Background Log & SSD Wear Hygiene (Issue #1641)**: Never leave noisy dev servers, watchers, or unbounded stdout commands running in background tasks; silence progress output or redirect to a dedicated file (`> run.log 2>&1`) so agent task logs stay `< 100 KB` and avoid quadratic SSD write amplification.
 
 ---
