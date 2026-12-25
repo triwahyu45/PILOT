@@ -12,6 +12,7 @@ Combines **Workspace Cleanliness** (`references/cleanliness-rules.md`) with **Cr
 ---
 
 ## Core Rules & One-Click Audit
+- **Golden Starter**: [`templates/WORKSPACE_STATE.template.md`](templates/WORKSPACE_STATE.template.md) (concise cross-session handoff template, zero secrets).
 
 - **Mandatory Pre-Install Security Gate**: Before installing or enabling any third-party skill, plugin, MCP server, or CLI (`npx`, `pip`, `uv tool`, `cli-hub install`, `agy plugin install`), verify repo/license/source (`cli-hub info <app>`), scan skills/plugins with **NVIDIA SkillSpector** (`skillspector scan <path> --no-llm`), and abort on any unreviewed `CRITICAL`/`HIGH` finding.
 - **Mandatory Two-Layer Pre-Push Gate**: Before ANY public GitHub push, run `python scripts/sync_skills.py --skill <NAME> --skillspector` (deep secret/token/path scan + NVIDIA SkillSpector 0 `CRITICAL`/`HIGH` audit; add `--allow-vendored-ae1` only for `SAMURAI`).

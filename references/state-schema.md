@@ -2,6 +2,8 @@
 
 Use this exact structure when creating or updating `<workspace>/.agents/WORKSPACE_STATE.md`. Keep it concise (~20-40 lines total) to minimize token consumption while maximizing information density.
 
+This file is the portable handoff between AI runtimes. Include only verified, useful project context; use repository-relative paths and commands. Do not include raw chat transcripts, secrets, private user data, or machine-specific absolute paths. Another agent must inspect current files before trusting a stale next-action note.
+
 ---
 
 ## Schema Template

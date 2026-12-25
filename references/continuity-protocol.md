@@ -3,9 +3,9 @@ name: workspace-continuity
 description: Preserves, discovers, and synchronizes project state and conversation handoffs across multiple chat sessions in the same workspace. Triggers whenever starting a new conversation in an active project workspace, asking "what did we do last time", handing off tasks to a fresh chat, or updating workspace milestones.
 ---
 
-# Workspace Continuity & Cross-Conversation Memory
+# Workspace Continuity & Cross-Agent Handoff
 
-Maintains seamless continuity between different conversations within the same workspace. Prevents the agent from starting from scratch ("ngawang") in fresh chats, allowing it to instantly know what was built, what problems were solved, and what task comes next.
+Maintains continuity across conversations and AI runtimes using portable project files. The project state is the common record; chat databases are optional recall sources and are never required for another agent to resume.
 
 ---
 
@@ -25,31 +25,31 @@ Maintains seamless continuity between different conversations within the same wo
 | :--- | :--- | :--- |
 | **Workspace State File** | `<workspace>/.agents/WORKSPACE_STATE.md` | Persistent project memory loaded across chats |
 | **Fallback Workspace Rules** | `<workspace>/AGENTS.md` or `.agents/rules/*.md` | Directory-level guidance |
-| **Global Conversation DB** | `C:\Users\hando\.gemini\antigravity\conversation_summaries.db` | Antigravity's internal SQLite database indexing all conversation summaries |
-| **Workspace Summary Query** | See [references/query-conversations.md](./references/query-conversations.md) | Token-safe lookup of last 3 conversations in workspace |
+| **Optional Antigravity Conversation DB** | Local Antigravity installation only | Private recall source when specifically useful; other runtimes cannot be assumed to have access |
+| **Optional Workspace Summary Query** | See [references/query-conversations.md](./references/query-conversations.md) | Use only when the user references an Antigravity conversation and local recall is available |
 
 ---
 
 ## Proven Fast-Path Workflows
 
 ### 1. Turn-1 Context Discovery (When starting a new conversation)
-1. Check if `<workspace>/.agents/WORKSPACE_STATE.md` exists:
-   - If **exists**: Read the top section (Milestones, Current Focus, Next Actions).
-   - Immediately summarize to the user in 1-2 sentences: *"Melanjutkan dari milestone sebelumnya: [ringkasan]. Task berikutnya adalah [task]. Apakah ingin langsung kita eksekusi?"*
+1. Check `<workspace>/AGENTS.md` and `<workspace>/.agents/WORKSPACE_STATE.md`:
+   - If state **exists**: Read the goal, verified facts, constraints, and next action; inspect referenced files/current repo state; then continue the next authorized action. Do not ask whether to execute when the task is already clear or authorized.
 2. If **not found** but workspace has files:
-   - Run the fast query script in [references/query-conversations.md](./references/query-conversations.md) to fetch the latest conversation titles and summaries matching the workspace path.
-   - If a previous conversation exists, bootstrap `.agents/WORKSPACE_STATE.md` using [references/state-schema.md](./references/state-schema.md).
+   - Inspect project files and version-control state first. If the user explicitly refers to a prior Antigravity conversation, query local recall only when available; do not require it for other agents.
+   - Bootstrap `.agents/WORKSPACE_STATE.md` from verified project artifacts using [references/state-schema.md](./references/state-schema.md), without inventing progress or copying transcripts.
+   - Continue when intent is clear; ask only if a missing decision materially changes the deliverable and cannot be inferred from instructions, history, or files.
 
 ### 2. Live Milestone Sync (During ongoing conversation)
 - Whenever a major component, migration, or fix is verified:
-  - Append or update the `### Active Milestone` and `### Next Steps` in `<workspace>/.agents/WORKSPACE_STATE.md`.
-  - Keep the update ultra-lean (3–5 bullet points max).
+  - Update the current task, completed/verified work, and next actionable step in `<workspace>/.agents/WORKSPACE_STATE.md`.
+  - Use repository-relative paths and keep it concise; include verification results and relevant constraints.
 
 ### 3. Pre-Handoff Bridge (Before user switches to a fresh chat)
 - When conversation context is getting long or user says *"kita lanjut di chat baru"*:
-  1. Run the handoff routine detailed in [references/handoff-protocol.md](./references/handoff-protocol.md).
-  2. Write the exact pending task, unfinished items, and key decisions into `<workspace>/.agents/WORKSPACE_STATE.md`.
-  3. Inform the user: *"State workspace sudah saya update di `.agents/WORKSPACE_STATE.md`. Di chat baru nanti, saya akan otomatis langsung melanjutkan dari titik ini."*
+  1. Run the cross-agent handoff routine in [references/handoff-protocol.md](./references/handoff-protocol.md).
+  2. Write verified progress, real blockers, constraints, and the next concrete action into `<workspace>/.agents/WORKSPACE_STATE.md`.
+  3. Briefly tell the user where state is saved when an actual handoff is happening. Do not force a handoff message for unrelated work.
 
 ---
 
@@ -57,7 +57,8 @@ Maintains seamless continuity between different conversations within the same wo
 
 - `[Dumping whole past transcripts]` -> `[Context bloat & token waste]` -> `[Only read/write concise 15-20 line state summaries in .agents/WORKSPACE_STATE.md]`.
 - `[Relying only on in-memory chat history]` -> `[Lost completely on new conversation click]` -> `[Always persist state to disk inside <workspace>/.agents/]`.
-- `[Manual user copying between chats]` -> `[High friction and forgotten details]` -> `[Automate via Turn-1 file check and Pre-Handoff sync]`.
+- `[Assuming another runtime can read a private chat database]` -> `[Handoff fails outside that runtime]` -> `[Keep portable project state as the source; use private recall only as an optional supplement]`.
+- `[Manual user copying between chats]` -> `[High friction and forgotten details]` -> `[Read project state on pickup and sync verified milestones before an actual handoff]`.
 
 ---
 

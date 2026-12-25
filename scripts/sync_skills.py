@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-sync_skills.py — Two-layer pre-push security & sync audit for all 23 UPPERCASE flagship skills.
+sync_skills.py — Two-layer pre-push security & sync audit for all 24 UPPERCASE flagship skills.
 
 Zero external dependencies (Python 3.10+ stdlib).
 Layer 1: Deep secret, credential, token, and personal/agent-config path scan + frontmatter/README check.
@@ -32,6 +32,7 @@ FLAGSHIP_SKILLS = [
     "signal",
     "kitsune",
     "prism",
+    "folio",
     "kagami",
     "forge",
     "titan",
@@ -177,7 +178,7 @@ def main() -> int:
     default_dir = Path.home() / ".gemini" / "config" / "skills"
     parser = argparse.ArgumentParser(description="Two-layer pre-push security & GitHub sync audit for flagship skills")
     parser.add_argument("--skills-dir", type=Path, default=default_dir, help="Path to skills root directory")
-    parser.add_argument("--skill", default="", help="Comma-separated skill names to audit (default: all 23)")
+    parser.add_argument("--skill", default="", help="Comma-separated skill names to audit (default: all 24)")
     parser.add_argument("--owner", default="triwahyu45", help="GitHub owner for --check-github")
     parser.add_argument("--skillspector", action="store_true", help="Run NVIDIA SkillSpector static audit (fails on CRITICAL/HIGH)")
     parser.add_argument("--allow-vendored-ae1", action="store_true", help="Allow AE1 static_parse_limit on SAMURAI vendored JS")
