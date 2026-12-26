@@ -31,6 +31,35 @@ Combines **Workspace Cleanliness** (`references/cleanliness-rules.md`) with **Cr
 
 ---
 
+## Manifest-Tagging Character Consistency & Token-Saving Skill Splitting
+
+Absorbed from `@teguh_adhan` Threads post (`teguh@bays.digital`): character-consistent studio design where **base plain character is never built directly** — it must always be called from a codebase template. Metadata parameter mismatch triggers an error and forces a rebuild, keeping every character aligned with existing guidelines no matter how many are produced. Paired with **manifest tagging**: skills are split into small focused pieces so agents read only what is in use, minimizing token usage instead of loading everything upfront.
+
+Add these as enforced rules when building character studios, AI agents, or multi-skill toolchains:
+
+- **Base Plain Character Ban**: Never construct a base plain character/agent directly. Always instantiate from a codebase template that locks guidelines.
+- **Metadata Mismatch = Rebuild**: Any parameter/metadata mismatch must raise an error and force a full rebuild before proceeding — never silently drift.
+- **Manifest Tagging**: Tag each skill/agent with its domain scope; agents load only tagged skills currently in use to minimize token consumption.
+
+## Quick Workflow
+
+1. Read `.agents/WORKSPACE_STATE.md` (or copy `templates/WORKSPACE_STATE.template.md` if missing) before acting.
+2. Keep temporary scripts/media/clones strictly inside scratch dirs — zero root clutter.
+3. Run `python -B scripts/sync_skills.py --skill <NAME> --skillspector` before any public GitHub push.
+4. Update `WORKSPACE_STATE.md` and commit verified changes cleanly.
+
+## Top Pitfalls
+
+- **Pushing before Layer 1+2 gate:** Never push without 0 secret hits and 0 CRITICAL/HIGH SkillSpector findings.
+- **Root clutter & stale clones:** Delete temp study videos and `gh_push*` dirs right after finishing.
+- **Noisy background logs:** Redirect long command stdout to a file so task logs stay `< 100 KB`.
+- **Silent metadata drift:** Rebuild from template whenever manifest parameters mismatch.
+
+## Example Prompt → Output
+
+- *Prompt:* "Audit and prepare the `PILOT` skill for push to GitHub."
+- *Output:* Clean workspace root, updated `WORKSPACE_STATE.md`, and `sync_skills.py --skill PILOT --skillspector` exit `0`.
+
 ## Mandatory Self-Audit Gate
 
 Before declaring any workspace cleanup, handoff, or skill push complete:
