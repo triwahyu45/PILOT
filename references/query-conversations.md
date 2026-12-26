@@ -1,7 +1,7 @@
 # Querying Past Conversations in Antigravity
 
 Antigravity stores all conversation summaries, titles, and workspace associations inside an internal SQLite database at:
-`C:\Users\hando\.gemini\antigravity\conversation_summaries.db`
+`%USERPROFILE%\.gemini\antigravity\conversation_summaries.db` (or `~/.gemini/antigravity/conversation_summaries.db`)
 
 When entering a workspace where `.agents/WORKSPACE_STATE.md` has not been initialized yet, run this lightweight query to find recent conversation history for the current workspace.
 
@@ -16,7 +16,7 @@ python -c "
 import sqlite3, sys, os
 
 workspace_path = os.getcwd().replace('\\', '/').lower()
-db_path = r'C:\Users\hando\.gemini\antigravity\conversation_summaries.db'
+db_path = os.path.join(os.path.expanduser('~'), '.gemini', 'antigravity', 'conversation_summaries.db')
 
 con = sqlite3.connect(db_path)
 cur = con.cursor()
