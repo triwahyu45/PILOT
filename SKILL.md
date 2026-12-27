@@ -12,6 +12,7 @@ Combines **Workspace Cleanliness** (`references/cleanliness-rules.md`) with **Cr
 ---
 
 ## Core Rules & One-Click Audit
+- **Standard Project Layouts**: All ARSENAL skills use [the six folder blueprints](references/project-folder-blueprints.md) when starting a project.
 - **Golden Starter**: [`templates/WORKSPACE_STATE.template.md`](templates/WORKSPACE_STATE.template.md) (concise cross-session handoff template, zero secrets).
 
 - **Mandatory Pre-Install Security Gate**: Before installing or enabling any third-party skill, plugin, MCP server, or CLI (`npx`, `pip`, `uv tool`, `cli-hub install`, `agy plugin install`), verify repo/license/source (`cli-hub info <app>`), scan skills/plugins with **NVIDIA SkillSpector** (`skillspector scan <path> --no-llm`), and abort on any unreviewed `CRITICAL`/`HIGH` finding.
@@ -43,6 +44,7 @@ Add these as enforced rules when building character studios, AI agents, or multi
 
 ## Quick Workflow
 
+0. Run `python -B scripts/scaffold_project.py init <path> --type <type>` at project start and `python -B scripts/scaffold_project.py audit <path> --type <type> --strict` before handoff or push.
 1. Read `.agents/WORKSPACE_STATE.md` (or copy `templates/WORKSPACE_STATE.template.md` if missing) before acting.
 2. Keep temporary scripts/media/clones strictly inside scratch dirs — zero root clutter.
 3. Run `python -B scripts/sync_skills.py --skill <NAME> --skillspector` before any public GitHub push.
