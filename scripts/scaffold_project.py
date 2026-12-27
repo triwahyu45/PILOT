@@ -46,6 +46,8 @@ TYPE_IGNORES = {
 }
 ROOT_MANIFESTS = {
     "README.md", ".gitignore", ".gitattributes", ".editorconfig", ".gitmodules",
+    "AGENTS.md", "CLAUDE.md", "LICENSE", "LICENSE.md", "index.html",
+    "tsconfig.node.json", "tsconfig.app.json", "next-env.d.ts", "vite.config.ts", "vite.config.js",
     "package.json", "package-lock.json", "pnpm-lock.yaml", "pnpm-workspace.yaml",
     "yarn.lock", "bun.lock", "tsconfig.json", "jsconfig.json", "pyproject.toml",
     "requirements.txt", "uv.lock", "poetry.lock", "Pipfile", "Pipfile.lock",
@@ -211,11 +213,16 @@ def self_test() -> None:
             for file in (readme, ignore, state):
                 require(file.read_text(encoding="utf-8") == "Existing content\n", f"overwrote {file.name}")
             require(audit_project(root, kind)["clean"], "clean project flagged")
-            for name in ("debug.log", "temp.py"):
+            for name in ("AGENTS.md", "index.html", "tsconfig.node.json", "next-env.d.ts"):
+                (root / name).touch()
+            for name in ("debug.log", "temp.py", "github-recovery-codes.txt"):
                 (root / name).touch()
             report = audit_project(root, kind)
             require(not report["clean"], "clutter missed")
-            require(report["stray_root_files"] == ["debug.log", "temp.py"], "unexpected clutter report")
+            require(
+                report["stray_root_files"] == ["debug.log", "github-recovery-codes.txt", "temp.py"],
+                "unexpected clutter report",
+            )
             require(all((root / name).is_file() for name in report["stray_root_files"]), "audit changed files")
 
 
