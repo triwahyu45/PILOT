@@ -1,0 +1,4 @@
+interface:
+  display_name: "PILOT"
+  short_description: "Organize projects, preserve handoffs, and audit pre-push changes."
+  brand_color: "#64748B"
