@@ -26,11 +26,11 @@ from pathlib import Path
 from typing import Any
 
 FLAGSHIPS: tuple[str, ...] = (
-    "director", "samurai", "studio", "sonic", "echo",
-    "scribe", "kitsune", "signal", "prism",
+    "director", "samurai", "studio", "lens", "loom", "sonic", "echo",
+    "scribe", "kitsune", "signal", "prism", "folio",
     "atelier", "kura", "kagami", "forge",
     "titan", "xray", "nova",
-    "aegis", "pilot", "warp", "stack", "razor",
+    "aegis", "pilot", "warp", "stack", "razor", "sweep",
 )
 
 FM_RE = re.compile(r"^---\s*\r?\n([\s\S]*?)\r?\n---")
